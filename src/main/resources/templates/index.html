@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Streak Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+        .habit-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 8px; background-color: #f9f9f9; }
+        .streak-count { font-size: 24px; font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 My Daily Streaks</h1>
+
+    <!-- This loop goes through the 'habits' suitcase we packed in the Controller -->
+    <div th:each="habit : ${habits}" class="habit-card">
+        
+        <!-- Replaces the text with the actual habit name from Java -->
+        <h2 th:text="${habit.name}">Placeholder Name</h2>
+        
+        <p>Current Streak: <span th:text="${habit.streakCount}" class="streak-count">0</span> days</p>
+        
+        <!-- We will add the 'Mark Complete' button here later -->
+         <!-- A mini-form for the button -->
+        <form action="/complete" method="POST" style="margin-top: 10px;">
+            <!-- This hidden input secretly sends the unique database ID of the habit -->
+            <input type="hidden" name="id" th:value="${habit.id}">
+            <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                ✅ Mark Complete
+            </button>
+        </form>
+        <!-- A mini-form for the delete button -->
+        <form action="/delete" method="POST" style="margin-top: 5px;">
+            <!-- Secretly sends the unique database ID again -->
+            <input type="hidden" name="id" th:value="${habit.id}">
+            
+            <!-- Styled red so the user knows it's a destructive action -->
+            <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;">
+                🗑️ Delete
+            </button>
+        </form>
+    </div>
+
+    <hr>
+    
+    <!-- We will add a form to create new habits here later -->
+    <h3>Add a New Habit</h3>
+    <!-- The form sends data to the "/add" URL using the POST method -->
+    <form action="/add" method="POST">
+        <input type="text" name="habitName" placeholder="e.g., Drink Water" required>
+        <button type="submit">Add</button>
+    </form>
+
+</body>
+</html>
